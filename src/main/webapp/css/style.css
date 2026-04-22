@@ -1,0 +1,524 @@
+/* ===== 得点管理システム スタイルシート ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Meiryo", "メイリオ", "MS PGothic", "ＭＳ Ｐゴシック", sans-serif;
+    font-size: 14px;
+    color: #333;
+    background-color: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== ヘッダー ===== */
+#header {
+    background-color: #1a3a5c;
+    color: #fff;
+    padding: 0 20px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#header h1 {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    color: #fff;
+}
+
+#header .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#header .login-user {
+    font-size: 13px;
+    color: #c8d8e8;
+}
+
+#header .logout-link {
+    color: #ffd700;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 4px 10px;
+    border: 1px solid #ffd700;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+#header .logout-link:hover {
+    background-color: #ffd700;
+    color: #1a3a5c;
+}
+
+/* ===== ラッパー (サイドバー + メインコンテンツ) ===== */
+#wrapper {
+    display: flex;
+    flex: 1;
+}
+
+/* ===== サイドバー ===== */
+#sidebar {
+    width: 200px;
+    background-color: #fff;
+    border-right: 1px solid #dce3ea;
+    padding: 16px 0;
+    min-height: calc(100vh - 56px - 60px);
+    flex-shrink: 0;
+}
+
+#sidebar nav ul {
+    list-style: none;
+}
+
+#sidebar nav ul li {
+    border-bottom: 1px solid #eef0f3;
+}
+
+#sidebar nav ul li a {
+    display: block;
+    padding: 10px 20px;
+    color: #2c4a6e;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background-color 0.15s;
+}
+
+#sidebar nav ul li a:hover {
+    background-color: #e8f0f8;
+    color: #1a3a5c;
+}
+
+#sidebar nav ul li.nav-group-label {
+    padding: 8px 20px 4px;
+    font-size: 11px;
+    color: #888;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    background-color: #f7f9fb;
+    border-bottom: 1px solid #eef0f3;
+    text-transform: uppercase;
+}
+
+#sidebar nav ul li.nav-sub a {
+    padding-left: 32px;
+    font-size: 13px;
+    color: #4a6a8a;
+}
+
+/* ===== メインコンテンツ ===== */
+#main {
+    flex: 1;
+    padding: 24px 32px;
+    background-color: #f0f2f5;
+}
+
+#main h2 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1a3a5c;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1a3a5c;
+}
+
+/* ===== コンテンツボックス ===== */
+.content-box {
+    background-color: #fff;
+    border: 1px solid #dce3ea;
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* ===== フォーム ===== */
+.form-table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 600px;
+}
+
+.form-table th {
+    text-align: left;
+    padding: 8px 16px 8px 0;
+    width: 180px;
+    font-weight: normal;
+    color: #555;
+    vertical-align: middle;
+}
+
+.form-table td {
+    padding: 8px 0;
+    vertical-align: middle;
+}
+
+.form-table input[type="text"],
+.form-table input[type="password"],
+.form-table select {
+    padding: 6px 10px;
+    border: 1px solid #b0bec5;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #333;
+    background-color: #fff;
+    transition: border-color 0.15s;
+}
+
+.form-table input[type="text"]:focus,
+.form-table input[type="password"]:focus,
+.form-table select:focus {
+    outline: none;
+    border-color: #1a3a5c;
+    box-shadow: 0 0 0 2px rgba(26,58,92,0.15);
+}
+
+.form-table input[readonly] {
+    background-color: #f5f5f5;
+    color: #777;
+}
+
+/* ===== ログインページ専用 ===== */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 56px - 60px);
+    background-color: #f0f2f5;
+}
+
+.login-box {
+    background-color: #fff;
+    border: 1px solid #dce3ea;
+    border-radius: 6px;
+    padding: 40px 48px;
+    width: 420px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 20px;
+    color: #1a3a5c;
+    border-bottom: 2px solid #1a3a5c;
+    padding-bottom: 12px;
+}
+
+.login-box .form-group {
+    margin-bottom: 18px;
+}
+
+.login-box label {
+    display: block;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #b0bec5;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.15s;
+}
+
+.login-box input[type="text"]:focus,
+.login-box input[type="password"]:focus {
+    outline: none;
+    border-color: #1a3a5c;
+    box-shadow: 0 0 0 2px rgba(26,58,92,0.15);
+}
+
+.login-box .show-password {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* ===== ボタン ===== */
+.btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s, opacity 0.15s;
+}
+
+.btn-primary {
+    background-color: #1a3a5c;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #245080;
+}
+
+.btn-danger {
+    background-color: #c0392b;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #e74c3c;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* ===== リンク ===== */
+a.link-btn {
+    color: #1a6acc;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+a.link-btn:hover {
+    text-decoration: underline;
+}
+
+a.link-back {
+    display: inline-block;
+    margin-top: 8px;
+    color: #666;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+a.link-back::before {
+    content: "← ";
+}
+
+a.link-back:hover {
+    text-decoration: underline;
+}
+
+/* ===== テーブル ===== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.data-table th {
+    background-color: #1a3a5c;
+    color: #fff;
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e8ecf0;
+    vertical-align: middle;
+}
+
+.data-table tr:hover td {
+    background-color: #f5f8fb;
+}
+
+.data-table td a {
+    color: #1a6acc;
+    text-decoration: none;
+    margin-right: 8px;
+}
+
+.data-table td a:hover {
+    text-decoration: underline;
+}
+
+/* ===== エラーメッセージ ===== */
+.error-message {
+    background-color: #fef0f0;
+    border: 1px solid #f5c6cb;
+    border-left: 4px solid #c0392b;
+    color: #721c24;
+    padding: 12px 16px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+/* ===== 完了メッセージ ===== */
+.success-message {
+    background-color: #f0fff4;
+    border: 1px solid #b8dfc7;
+    border-left: 4px solid #27ae60;
+    color: #155724;
+    padding: 12px 16px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* ===== フィルタエリア ===== */
+.filter-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.filter-area label {
+    font-size: 13px;
+    color: #555;
+}
+
+.filter-area select {
+    padding: 5px 10px;
+    border: 1px solid #b0bec5;
+    border-radius: 3px;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.filter-area .checkbox-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: #555;
+}
+
+/* ===== 検索結果件数 ===== */
+.result-count {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+/* ===== アクションバー ===== */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+/* ===== メッセージ (情報なし) ===== */
+.no-data-message {
+    text-align: center;
+    padding: 32px;
+    color: #888;
+    font-size: 14px;
+    background-color: #fafafa;
+    border: 1px dashed #ccc;
+    border-radius: 3px;
+}
+
+/* ===== 成績入力テーブル ===== */
+.score-input {
+    width: 70px;
+    padding: 4px 6px;
+    border: 1px solid #b0bec5;
+    border-radius: 3px;
+    text-align: right;
+    font-size: 13px;
+}
+
+/* ===== フッター ===== */
+#footer {
+    background-color: #1a3a5c;
+    color: #c8d8e8;
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+/* ===== メインメニューカード ===== */
+.menu-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+}
+
+.menu-card {
+    background-color: #fff;
+    border: 1px solid #dce3ea;
+    border-radius: 6px;
+    padding: 24px;
+    text-align: center;
+    text-decoration: none;
+    color: #1a3a5c;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s, transform 0.1s;
+    display: block;
+}
+
+.menu-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+}
+
+.menu-card .menu-card-title {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.menu-card-group {
+    background-color: #fff;
+    border: 1px solid #dce3ea;
+    border-radius: 6px;
+    padding: 20px 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.menu-card-group h3 {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.menu-card-group .sub-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-card-group .sub-links a {
+    color: #1a6acc;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 4px 0;
+}
+
+.menu-card-group .sub-links a:hover {
+    text-decoration: underline;
+}
